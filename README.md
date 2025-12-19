@@ -1,22 +1,24 @@
 # 💰 Splitwise - Expense Sharing Application
 
-A full-stack expense sharing application that allows users to split expenses among friends and track balances. Built with Spring Boot (Backend) and React (Frontend).
+A full-stack expense sharing application that allows users to split expenses among friends and track balances. Built with **Spring Boot** (Backend) and **React** (Frontend).
 
-![Splitwise Demo](https://img.shields.io/badge/Status-Active-success)
+![Java](https://img.shields.io/badge/Java-17-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen)
 ![React](https://img.shields.io/badge/React-18-blue)
+![Maven](https://img.shields.io/badge/Maven-3.9-red)
+
+---
 
 ## 📋 Table of Contents
 
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Installation & Setup](#installation--setup)
-- [Usage](#usage)
-- [API Endpoints](#api-endpoints)
-- [Screenshots](#screenshots)
-- [Design Patterns](#design-patterns)
-- [Author](#author)
+- [Features](#-features)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Installation & Setup](#-installation--setup)
+- [Usage](#-usage)
+- [API Endpoints](#-api-endpoints)
+- [Design Patterns](#-design-patterns)
+- [Demo Data](#-demo-data)
 
 ---
 
@@ -25,10 +27,10 @@ A full-stack expense sharing application that allows users to split expenses amo
 ### Core Functionality
 - ✅ **User Management** - Create, view, update, and delete users
 - ✅ **Group Management** - Create groups and manage members
-- ✅ **Expense Tracking** - Record expenses with multiple split types
-  - Equal Split: Divide equally among participants
-  - Exact Amount Split: Specify exact amounts for each person
-  - Percentage Split: Split based on percentage shares
+- ✅ **Expense Tracking** - Record expenses with multiple split types:
+  - **Equal Split** - Divide equally among participants
+  - **Exact Amount Split** - Specify exact amounts for each person
+  - **Percentage Split** - Split based on percentage shares
 - ✅ **Balance Calculation** - Automatic calculation of who owes whom
 - ✅ **Settlement Recording** - Track payments between users
 - ✅ **Group & Personal Expenses** - Support for both group and individual expenses
@@ -37,7 +39,7 @@ A full-stack expense sharing application that allows users to split expenses amo
 - 🔄 RESTful API architecture
 - 🎨 Responsive UI design
 - 🔐 Data validation and error handling
-- 💾 H2 in-memory database
+- 💾 H2 in-memory database with console access
 - 🏗️ Strategy Pattern for expense split calculations
 - 🔗 Proper JPA entity relationships
 
@@ -51,48 +53,87 @@ A full-stack expense sharing application that allows users to split expenses amo
 - **Database:** H2 (In-Memory)
 - **ORM:** Hibernate/JPA
 - **Build Tool:** Maven
-- **Architecture:** MVC Pattern
+- **API:** RESTful Web Services
 
 ### Frontend
 - **Library:** React 18
 - **Build Tool:** Vite
 - **HTTP Client:** Axios
 - **Styling:** CSS3 (Custom)
-- **State Management:** React Hooks
+- **State Management:** React Hooks (useState, useEffect)
 
 ---
 
 ## 📁 Project Structure
 
+```
 splitwise-expense-sharing/
 │
-├── credresolv-backend/ # Spring Boot Backend
-│ ├── src/main/java/com/credresolv/
-│ │ ├── controller/ # REST Controllers
-│ │ ├── entity/ # JPA Entities
-│ │ ├── repository/ # JPA Repositories
-│ │ ├── service/ # Business Logic
-│ │ ├── strategy/ # Split Strategy Pattern
-│ │ └── config/ # Configuration
-│ ├── src/main/resources/
-│ │ └── application.properties
-│ └── pom.xml
+├── README.md
+├── .gitignore
 │
-└── credresolv-frontend/ # React Frontend
-├── src/
-│ ├── components/ # React Components
-│ │ ├── User/
-│ │ ├── Group/
-│ │ ├── Expense/
-│ │ ├── Balance/
-│ │ └── Layout/
-│ ├── pages/ # Page Components
-│ ├── services/ # API Services
-│ └── App.jsx
-├── public/
-└── package.json
-
-text
+├── credresolv-backend/                    # Spring Boot Backend
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/credresolv/
+│   │   │   │   ├── controller/           # REST Controllers
+│   │   │   │   │   ├── UserController.java
+│   │   │   │   │   ├── GroupController.java
+│   │   │   │   │   ├── ExpenseController.java
+│   │   │   │   │   └── BalanceController.java
+│   │   │   │   ├── entity/               # JPA Entities
+│   │   │   │   │   ├── User.java
+│   │   │   │   │   ├── Group.java
+│   │   │   │   │   ├── Expense.java
+│   │   │   │   │   └── Split.java
+│   │   │   │   ├── repository/           # JPA Repositories
+│   │   │   │   ├── service/              # Business Logic
+│   │   │   │   ├── strategy/             # Split Strategy Pattern
+│   │   │   │   │   ├── SplitStrategy.java
+│   │   │   │   │   ├── EqualSplitStrategy.java
+│   │   │   │   │   ├── ExactSplitStrategy.java
+│   │   │   │   │   ├── PercentageSplitStrategy.java
+│   │   │   │   │   └── SplitStrategyFactory.java
+│   │   │   │   └── config/               # Configuration
+│   │   │   └── resources/
+│   │   │       └── application.properties
+│   │   └── test/
+│   └── pom.xml
+│
+└── credresolv-frontend/                   # React Frontend
+    ├── src/
+    │   ├── components/
+    │   │   ├── User/
+    │   │   │   ├── CreateUser.jsx
+    │   │   │   ├── UserList.jsx
+    │   │   │   └── User.css
+    │   │   ├── Group/
+    │   │   │   ├── CreateGroup.jsx
+    │   │   │   ├── GroupList.jsx
+    │   │   │   └── GroupDetails.jsx
+    │   │   ├── Expense/
+    │   │   │   ├── AddExpense.jsx
+    │   │   │   ├── ExpenseList.jsx
+    │   │   │   ├── SettleExpense.jsx
+    │   │   │   └── Expense.css
+    │   │   ├── Balance/
+    │   │   │   ├── BalanceView.jsx
+    │   │   │   └── Balance.css
+    │   │   └── Layout/
+    │   │       ├── Header.jsx
+    │   │       └── Navigation.jsx
+    │   ├── pages/
+    │   ├── services/
+    │   │   └── api.js                     # API Service Layer
+    │   ├── App.jsx
+    │   ├── App.css
+    │   ├── index.css
+    │   └── main.jsx
+    ├── public/
+    ├── index.html
+    ├── package.json
+    └── vite.config.js
+```
 
 ---
 
@@ -102,198 +143,200 @@ text
 - Java 17 or higher
 - Node.js 16+ and npm
 - Git
+- Maven (optional, included in project)
 
 ### Backend Setup
 
-Navigate to backend directory
+```bash
+# Navigate to backend directory
 cd credresolv-backend
 
-Build the project
+# Build the project (Windows)
 ./mvnw clean install
 
-Run the application
+# Run the application
 ./mvnw spring-boot:run
+```
 
-text
+**Backend will start on:** `http://localhost:8080`
 
-Backend will start on [**http://localhost:8080**](http://localhost:8080)
-
-**H2 Console:** http://localhost:8080/h2-console
-- JDBC URL: `jdbc:h2:mem:credresolv`
-- Username: `sa`
-- Password: (leave empty)
+**H2 Database Console:** `http://localhost:8080/h2-console`
+- **JDBC URL:** `jdbc:h2:mem:credresolv`
+- **Username:** `sa`
+- **Password:** _(leave empty)_
 
 ### Frontend Setup
 
-Navigate to frontend directory
+```bash
+# Navigate to frontend directory
 cd credresolv-frontend
 
-Install dependencies
+# Install dependencies
 npm install
 
-Start development server
+# Start development server
 npm run dev
+```
 
-text
-
-Frontend will start on [**http://localhost:3000**](http://localhost:3000)
+**Frontend will start on:** `http://localhost:3000`
 
 ---
 
 ## 📖 Usage
 
 ### 1. Create Users
-- Navigate to **Users** tab
-- Add users with name and email
-- Example: Alice (alice@example.com), Bob (bob@example.com)
+Navigate to **Users** tab and add users:
+```
+Name: Alice
+Email: alice@example.com
+```
 
 ### 2. Create Groups
-- Go to **Groups** tab
-- Create a group (e.g., "Trip to Goa")
-- Add members to the group
+Go to **Groups** tab and create a group:
+```
+Group Name: Trip to Goa
+Members: Add Alice, Bob, Charlie
+```
 
 ### 3. Add Expenses
-- Navigate to **Expenses** tab
-- Fill in expense details:
-  - Description
-  - Amount
-  - Who paid
-  - Group (optional)
-  - Split type (Equal/Exact/Percentage)
-- Select participants
+Navigate to **Expenses** tab:
+
+**Equal Split Example:**
+- Description: Hotel Booking
+- Amount: 12000
+- Paid By: Alice
+- Group: Trip to Goa
+- Split Type: Equal Split
+
+**Exact Split Example:**
+- Description: Flight Tickets
+- Amount: 15000
+- Split Type: Exact Amounts
+  - Alice: 4000
+  - Bob: 5500
+  - Charlie: 5500
+
+**Percentage Split Example:**
+- Description: Dinner
+- Amount: 2000
+- Split Type: Percentage
+  - Alice: 40%
+  - Bob: 30%
+  - Charlie: 30%
 
 ### 4. Check Balances
-- Go to **Balances** tab
-- Select a user to view their balances
-- See who owes them and whom they owe
+Go to **Balances** tab → Select a user to view their balances
 
 ### 5. Settle Balances
-- Navigate to **Settle** tab
-- Record a payment between users
-- Balances update automatically
+Navigate to **Settle** tab → Record payments between users
 
 ---
 
 ## 🔌 API Endpoints
 
 ### Users
-GET /api/users - Get all users
-GET /api/users/{id} - Get user by ID
-POST /api/users - Create new user
-PUT /api/users/{id} - Update user
-DELETE /api/users/{id} - Delete user
-
-text
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/users` | Get all users |
+| GET | `/api/users/{id}` | Get user by ID |
+| POST | `/api/users` | Create new user |
+| PUT | `/api/users/{id}` | Update user |
+| DELETE | `/api/users/{id}` | Delete user |
 
 ### Groups
-GET /api/groups - Get all groups
-GET /api/groups/{id} - Get group by ID
-POST /api/groups - Create new group
-POST /api/groups/{groupId}/members/{userId} - Add member
-DELETE /api/groups/{groupId}/members/{userId} - Remove member
-DELETE /api/groups/{id} - Delete group
-
-text
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/groups` | Get all groups |
+| GET | `/api/groups/{id}` | Get group by ID |
+| POST | `/api/groups` | Create new group |
+| POST | `/api/groups/{groupId}/members/{userId}` | Add member to group |
+| DELETE | `/api/groups/{groupId}/members/{userId}` | Remove member |
+| DELETE | `/api/groups/{id}` | Delete group |
 
 ### Expenses
-GET /api/expenses - Get all expenses
-GET /api/expenses/{id} - Get expense by ID
-POST /api/expenses - Create new expense
-GET /api/expenses/group/{groupId} - Get group expenses
-GET /api/expenses/user/{userId} - Get user expenses
-DELETE /api/expenses/{id} - Delete expense
-
-text
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/expenses` | Get all expenses |
+| POST | `/api/expenses` | Create new expense |
+| GET | `/api/expenses/group/{groupId}` | Get group expenses |
+| GET | `/api/expenses/user/{userId}` | Get user expenses |
+| DELETE | `/api/expenses/{id}` | Delete expense |
 
 ### Balances
-GET /api/balances/user/{userId} - Get user balances
-GET /api/balances/group/{groupId}/user/{userId} - Get group balances
-POST /api/balances/settle - Settle balance
-
-text
-
----
-
-## 📸 Screenshots
-
-### Home Page
-*Users can manage their profile and view all users in the system*
-
-### Groups Management
-*Create groups and add/remove members easily*
-
-### Add Expense
-*Support for three split types: Equal, Exact, and Percentage*
-
-### Balance View
-*Automatic calculation showing who owes whom*
-
-### Settle Balance
-*Record payments and update balances*
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/balances/user/{userId}` | Get user balances |
+| GET | `/api/balances/group/{groupId}/user/{userId}` | Get group balances |
+| POST | `/api/balances/settle` | Settle balance |
 
 ---
 
 ## 🎨 Design Patterns
 
 ### Strategy Pattern
-Used for implementing different expense split strategies:
-- **EqualSplitStrategy** - Divides amount equally
-- **ExactSplitStrategy** - Custom amounts for each person
-- **PercentageSplitStrategy** - Percentage-based split
+Different expense split strategies implemented using Strategy Pattern:
+
+```java
+public interface SplitStrategy {
+    void split(Expense expense, List<Split> splits);
+}
+
+// Implementations:
+- EqualSplitStrategy
+- ExactSplitStrategy  
+- PercentageSplitStrategy
+```
 
 ### Factory Pattern
-- **SplitStrategyFactory** - Returns appropriate strategy based on split type
+**SplitStrategyFactory** returns appropriate strategy based on split type
 
 ### Repository Pattern
-- JPA Repositories for data access abstraction
+JPA Repositories for data access abstraction
 
 ---
 
-## 🧪 Testing
+## 🧪 Demo Data
 
-### Sample Test Data
+### Test Users
+```
+Alice - alice@example.com
+Bob - bob@example.com
+Charlie - charlie@example.com
+Diana - diana@example.com
+```
 
-**Users:**
-- Alice - alice@example.com
-- Bob - bob@example.com
-- Charlie - charlie@example.com
-- Diana - diana@example.com
+### Test Groups
+```
+1. Trip to Goa (Alice, Bob, Charlie, Diana)
+2. Apartment Rent (Alice, Bob, Charlie)
+3. Office Lunch (Bob, Charlie, Diana)
+```
 
-**Test Scenarios:**
-1. Create a trip group with 4 members
-2. Add hotel expense (₹12,000) with equal split
-3. Add flight tickets (₹15,000) with exact split
-4. Add dinner (₹2,000) with percentage split
-5. Check balances for each user
-6. Settle partial payments
-
----
-
-## 🐛 Known Issues
-
-- None currently
+### Test Expenses
+```
+1. Hotel: ₹12,000 (Equal) - Alice paid
+2. Flights: ₹15,000 (Exact) - Bob paid
+3. Dinner: ₹2,000 (Percentage) - Charlie paid
+```
 
 ---
 
 ## 🔮 Future Enhancements
 
-- [ ] User authentication and authorization
-- [ ] Email notifications for balance reminders
-- [ ] Export balance reports as PDF
-- [ ] Mobile responsive design improvements
-- [ ] Activity history/timeline
-- [ ] Multi-currency support
-- [ ] Recurring expenses
-- [ ] Dark mode theme
+- User authentication (JWT)
+- Email notifications
+- Export reports as PDF/CSV
+- Multi-currency support
+- Recurring expenses
+- Mobile app
 
 ---
 
 ## 👨‍💻 Author
 
-**Your Name**
+**Biswojit Sahoo**
 - Email: sahoobiswojit2001@gmail.com
-- GitHub: [@yourusername](https://github.com/biswojit-11)
-- LinkedIn: [Your Profile](https://www.linkedin.com/in/biswojitsahoo11/)
+- GitHub: [@biswojit-11](https://github.com/biswojit-11)
 
 ---
 
@@ -307,13 +350,7 @@ This project is created for educational purposes as part of a full-stack develop
 
 - Spring Boot Documentation
 - React Documentation
-- Design inspiration from Splitwise
-
----
-
-## 📞 Support
-
-For any queries or issues, please contact: sahoobiswojit2001@gmail.com
+- Splitwise for inspiration
 
 ---
 
